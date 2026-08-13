@@ -1,6 +1,6 @@
-# Imran Textiles — Luxury Heritage Website
+# Junaid Textiles — Luxury Heritage Website
 
-A luxury digital flagship website for Imran Textiles, Hyderabad's premier destination for traditional menswear — Sherwanis, Suits, Kurta Pajamas, Dress Materials, and Custom Tailoring.
+A luxury digital flagship website for Junaid Textiles, Hyderabad's premier destination for traditional menswear — Sherwanis, Suits, Kurta Pajamas, Dress Materials, and Custom Tailoring.
 
 ## Getting Started
 

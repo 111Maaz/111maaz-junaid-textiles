@@ -25,7 +25,7 @@ function App() {
         <Router />
         <Footer />
         <a 
-          href="https://wa.me/919550957739?text=Hi%20Imran%20Textiles,%20I'd%20like%20to%20know%20more%20about%20your%20sherwani%20and%20suit%20collection." 
+          href="https://wa.me/+918978678653?text=Hi%20Junaid%20Textiles,%20I'd%20like%20to%20know%20more%20about%20your%20sherwani%20and%20suit%20collection." 
           target="_blank" 
           rel="noopener noreferrer"
           className="fixed bottom-6 right-6 z-[100] bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-[pulse_2s_ease-in-out_infinite]"

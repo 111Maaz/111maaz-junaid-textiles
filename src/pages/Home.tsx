@@ -134,7 +134,7 @@ function Heritage() {
           variants={fadeInUp}
         >
           <p className="text-muted-foreground leading-relaxed font-sans font-light text-base md:text-lg mb-8">
-            Imran Textiles is one of Hyderabad's well-known destinations for premium men's traditional and formal wear, based in Hafiz Baba Nagar. From sherwanis and Jodhpuris to suits, coat pants, kurta pajama and safari sets, we bring readymade menswear and quality dress materials together under one roof.
+            Junaid Textiles is one of Hyderabad's well-known destinations for premium men's traditional and formal wear, based in Shahran Market, Pathar Gatti. From sherwanis and Jodhpuris to suits, coat pants, kurta pajama and safari sets, we bring readymade menswear and quality dress materials together under one roof.
           </p>
           <p className="text-muted-foreground leading-relaxed font-sans font-light text-base md:text-lg">
             Whether you're dressing the groom, the baraat, or just upgrading your everyday formals, our focus hasn't changed — good fabric, a clean fit, and well-mannered service.
@@ -215,7 +215,7 @@ function Collections() {
 
 function Craftsmanship() {
   return (
-    <section id="why-imran-textiles" className="relative py-32 md:py-48 overflow-hidden bg-black">
+    <section id="why-junaid-textiles" className="relative py-32 md:py-48 overflow-hidden bg-black">
       <div className="absolute inset-0 opacity-40">
         <img src={craftsmanshipImg} alt="Tailoring craftsmanship" className="w-full h-full object-cover object-center" />
       </div>
@@ -248,20 +248,20 @@ function Craftsmanship() {
             viewport={{ once: true }}
           >
             <p>
-              Every piece at Imran Textiles is chosen with care — good fabric, clean finishing, and a fit that actually feels right. Pick up a readymade sherwani or suit, or choose your dress material and get it stitched to your measurements. Either way, we take the time to get the details right.
+              Every piece at Junaid Textiles is chosen with care — good fabric, clean finishing, and a fit that actually feels right. Pick up a readymade sherwani or suit, or choose your dress material and get it stitched to your measurements. Either way, we take the time to get the details right.
             </p>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-10 border-t border-white/20 text-center">
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">3.9★</div>
-                <div className="text-xs uppercase tracking-widest text-white/50">224+ Reviews</div>
+                <div className="text-4xl font-serif text-gold mb-3">4.6★</div>
+                <div className="text-xs uppercase tracking-widest text-white/50">830+ Reviews</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">62.8K</div>
+                <div className="text-4xl font-serif text-gold mb-3">237K</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">IG Followers</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">1.9K</div>
+                <div className="text-4xl font-serif text-gold mb-3">700+</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">YT Subscribers</div>
               </div>
               <div>
@@ -289,10 +289,10 @@ function Showroom() {
             variants={fadeInUp}
           >
             <h2 className="font-serif text-5xl md:text-7xl mb-6">Visit Our Store</h2>
-            <p className="font-sans text-xs tracking-[0.2em] uppercase text-gold mb-12">HYDERABAD · HAFIZ BABA NAGAR</p>
+            <p className="font-sans text-xs tracking-[0.2em] uppercase text-gold mb-12">HYDERABAD · Shahran Market, Pathar Gatti</p>
             
             <p className="font-sans text-muted-foreground text-lg leading-relaxed mb-6">
-              Our store in Hafiz Baba Nagar is where most customers start — walk in and browse sherwanis, Jodhpuris, suits, coat pants, kurta pajama, safari sets and wedding wear in person.
+              Our store in Shahran Market, Pathar Gatti is where most customers start — walk in and browse sherwanis, Jodhpuris, suits, coat pants, kurta pajama, safari sets and wedding wear in person.
             </p>
             <p className="font-sans text-muted-foreground text-lg leading-relaxed mb-8">
               Our staff will help you pick the right fabric and fit for the occasion. Call ahead if you'd like to plan your visit, or just walk in.
@@ -302,19 +302,19 @@ function Showroom() {
               <span className="text-gold font-semibold mr-2">Store Hours:</span> Open Daily, 11:00 AM - 11:00 PM
             </div>
 
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Imran+Textiles,+18-12-418%2FD%2F78%2F4,+Hafiz+Baba+Nagar+North,+Hafiz+Baba+Nagar,+Hyderabad,+Telangana+500058" target="_blank" rel="noopener noreferrer" className="inline-block border border-foreground text-foreground px-8 py-4 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors duration-500">
+            <a href="https://www.google.com/maps/dir//Junaid+Textiles,+Shop+No.+22-6-33%2F1%2F1,3,+9F7G%2BV88,+Shahran+Market,+Shahran+Market+Rd,+Mir+Chowk,+Pathar+Gatti,+Hyderabad,+Telangana+500002/@17.3200541,78.4766891,3380m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3bcb9917a8026725:0x75ca1a7f4bed64be!2m2!1d78.4763117!2d17.3648665?entry=ttu&g_ep=EgoyMDI2MDgxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="inline-block border border-foreground text-foreground px-8 py-4 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors duration-500">
               Plan Your Visit
             </a>
           </motion.div>
 
           <motion.div 
-            className="order-1 lg:order-2 relative aspect-[4/5]"
+            className="order-1 lg:order-2 relative w-full lg:w-[92%] ml-0 lg:ml-auto aspect-[5/3] overflow-hidden"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
           >
-            <img src={showroomImg} alt="Luxury Showroom Interior" className="w-full h-full object-cover" />
+            <img src={showroomImg} alt="Luxury Showroom Interior" className="w-full h-full object-cover scale-x-[1.08]" />
           </motion.div>
         </div>
       </div>

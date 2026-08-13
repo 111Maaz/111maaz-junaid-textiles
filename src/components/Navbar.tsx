@@ -27,16 +27,16 @@ export function Navbar() {
         <Link href="/" className="group flex items-center gap-3">
           <img
             src={logo}
-            alt="Imran Textiles logo"
+            alt="Junaid Textiles logo"
             className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12"
           />
-          <h1 className={`font-serif text-2xl md:text-3xl tracking-[0.2em] uppercase transition-colors duration-500 ${scrolled ? 'text-foreground' : 'text-white'}`}>
-            Imran Textiles
+          <h1 className={`font-serif text-2xl md:text-3xl tracking-[0.1em] uppercase transition-colors duration-500 ${scrolled ? 'text-foreground' : 'text-white'}`}>
+            Junaid Textiles
           </h1>
         </Link>
         
         <nav className="hidden lg:flex items-center gap-10">
-          {['About Us', 'Collections', 'Why Imran Textiles', 'Visit Us', 'Custom Orders'].map((item) => (
+          {['About Us', 'Collections', 'Why Junaid Textiles', 'Visit Us', 'Custom Orders'].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase().replace(/ /g, '-')}`}
@@ -51,7 +51,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <a
-            href="https://wa.me/919550957739"
+            href="https://wa.me/+918978678653"
             target="_blank"
             rel="noopener noreferrer"
             className={`border px-6 py-2 text-xs tracking-widest uppercase transition-all duration-300 ${
