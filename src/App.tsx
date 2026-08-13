@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import Home from './pages/Home';
 import NotFound from '@/pages/not-found';
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ function App() {
           </svg>
         </a>
         <SpeedInsights />
+        <Analytics />
       </WouterRouter>
     </QueryClientProvider>
   );
