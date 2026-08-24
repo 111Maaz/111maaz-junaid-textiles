@@ -17,6 +17,7 @@ import EditProduct from '@/pages/admin/EditProduct';
 import AdminCategories from '@/pages/admin/Categories';
 import { getGeneralEnquiryMessage, getWhatsAppUrl } from '@/lib/whatsapp';
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 import { shouldShowFooter, shouldShowPublicChrome } from '@/lib/routes';
 import { AuthProvider } from '@/hooks/useAuth';
 
@@ -66,6 +67,7 @@ function AppContent() {
         </a>
       )}
       <SpeedInsights />
+      <Analytics />
     </>
   );
 }
