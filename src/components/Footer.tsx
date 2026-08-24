@@ -1,6 +1,12 @@
 import { Link } from 'wouter';
+import { useAuth } from '@/hooks/useAuth';
+import { getGeneralEnquiryMessage, getWhatsAppUrl } from '@/lib/whatsapp';
 
 export function Footer() {
+  const { isAdmin, loading } = useAuth();
+  const ownerHref = !loading && isAdmin ? '/admin' : '/admin/login';
+  const ownerLabel = !loading && isAdmin ? 'Admin Dashboard' : 'Owner Login';
+
   return (
     <footer className="bg-background pt-32 pb-12 px-6 md:px-12 border-t border-gold/30">
       <div className="container mx-auto">
@@ -50,7 +56,7 @@ export function Footer() {
           <div className="flex flex-col items-center md:items-start gap-4">
             <span className="text-xs tracking-widest uppercase font-semibold text-foreground/80 mb-2">Experience</span>
             <a href="#visit-us" className="text-sm text-muted-foreground hover:text-gold transition-colors">Visit Us</a>
-            <a href="#custom-orders" className="text-sm text-muted-foreground hover:text-gold transition-colors">Custom Orders</a>
+            <Link href="/custom-orders" className="text-sm text-muted-foreground hover:text-gold transition-colors">Custom Orders</Link>
             {/* <Link href="/privacy" className="text-sm text-muted-foreground hover:text-gold transition-colors">Privacy Policy</Link> */}
           </div>
 
@@ -62,16 +68,22 @@ export function Footer() {
             <a href="https://youtube.com/@junaidtextiles?si=nuAZojaaFvMWn8D4" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-gold transition-colors flex items-center gap-2">
               YouTube <span className="text-[10px] tracking-wider uppercase bg-foreground/10 px-2 py-0.5 rounded text-foreground/60">700+subscribers</span>
             </a>
-            <a href="https://wa.me/+918978678653?text=Hi%20Junaid%20Textiles,%20I'd%20like%20to%20know%20more%20about%20your%20sherwani%20and%20suit%20collection." target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-gold transition-colors flex items-center gap-2">
+            <a href={getWhatsAppUrl(getGeneralEnquiryMessage())} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-gold transition-colors flex items-center gap-2">
               WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="mt-24 text-center">
+        <div className="mt-24 text-center space-y-3">
           <p className="text-xs tracking-widest text-muted-foreground uppercase">
             &copy; 2026 Junaid Textiles. ALL RIGHTS RESERVED.
           </p>
+          <Link
+            href={ownerHref}
+            className="inline-block text-[10px] tracking-widest uppercase text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+          >
+            {ownerLabel}
+          </Link>
         </div>
       </div>
     </footer>

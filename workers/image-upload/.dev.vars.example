@@ -1,0 +1,4 @@
+# Local development only — copy to .dev.vars (never commit .dev.vars)
+# R2 access uses the wrangler.toml binding; do NOT put R2 API tokens here.
+
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key

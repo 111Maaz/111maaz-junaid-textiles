@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'wouter';
 import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 
 // Assets
@@ -163,14 +164,17 @@ function Collections() {
     {
       title: "Sherwanis & Wedding Wear (incl. Dulha & Baraati Collection)",
       image: collectionSherwaniImg,
+      href: "/collections/sherwanis",
     },
     {
       title: "Suits, Coat Pants & Jodhpuri",
       image: collectionSuitImg,
+      href: "/collections/suits",
     },
     {
       title: "Kurta Pajama & Safari",
       image: collectionKurtaImg,
+      href: "/collections/kurta-safari",
     }
   ];
 
@@ -194,18 +198,22 @@ function Collections() {
           <motion.div 
             key={idx}
             variants={fadeInUp}
-            className="group relative aspect-[3/4] md:aspect-[3/5] overflow-hidden cursor-default"
           >
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 z-10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10" />
-            <img 
-              src={item.image} 
-              alt={item.title} 
-              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            <div className="absolute bottom-0 left-0 p-8 z-20 w-full">
-              <h3 className="font-serif text-2xl md:text-3xl text-white">{item.title}</h3>
-            </div>
+            <Link
+              href={item.href}
+              className="group relative aspect-[3/4] md:aspect-[3/5] overflow-hidden cursor-pointer block"
+            >
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 z-10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10" />
+              <img 
+                src={item.image} 
+                alt={item.title} 
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+              <div className="absolute bottom-0 left-0 p-8 z-20 w-full">
+                <h3 className="font-serif text-2xl md:text-3xl text-white">{item.title}</h3>
+              </div>
+            </Link>
           </motion.div>
         ))}
       </motion.div>
@@ -354,6 +362,15 @@ function Services() {
               <span className="font-sans text-lg md:text-xl font-light tracking-wide text-foreground/80">{service}</span>
             </motion.div>
           ))}
+        </div>
+
+        <div className="pt-12">
+          <Link
+            href="/custom-orders"
+            className="inline-block border border-foreground text-foreground px-8 py-4 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors duration-500"
+          >
+            Custom Orders
+          </Link>
         </div>
       </div>
     </section>

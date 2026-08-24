@@ -1,0 +1,18 @@
+name = "junaid-image-upload"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Non-secret configuration — safe to commit placeholder values.
+# Replace with your real Supabase project URL and R2 public URL before deploy.
+[vars]
+SUPABASE_URL = "https://trwywpsvkieaogodcxvz.supabase.co"
+R2_PUBLIC_URL = "https://pub-e75072498f9845a3b8ba2cb070d1867a.r2.dev"
+
+# R2 bucket binding — no access keys required in Worker code.
+# The bucket must exist in the same Cloudflare account as this Worker.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "junaid-textiles-media"
+
+[observability]
+enabled = true
