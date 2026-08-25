@@ -51,6 +51,7 @@
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
   --color-gold: hsl(var(--gold));
+  --color-footer: hsl(var(--footer-background));
 
   --font-sans: var(--app-font-sans);
   --font-serif: var(--app-font-serif);
@@ -74,6 +75,7 @@
 
   /* Absolute black (#0A0A0A), warm ivory (#F7F4EE), soft beige (#EDE8DF), pure white (#FFFFFF), gold accent */
   --background: 40 33% 95%; /* Ivory */
+  --footer-background: 40 28% 90%; /* Slightly darker ivory — footer only */
   --foreground: 0 0% 4%; /* Absolute Black */
   
   --border: 40 24% 90%; /* Beige */
@@ -132,6 +134,7 @@
 
 .dark {
   --background: 0 0% 4%;
+  --footer-background: 0 0% 6%;
   --foreground: 40 33% 95%;
   
   --border: 0 0% 15%;
