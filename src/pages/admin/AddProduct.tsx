@@ -41,8 +41,8 @@ function AddProductForm() {
 
   const canPublish = categoryId && images.length >= 1;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSave = async () => {
+    if (saving) return;
     if (!categoryId) {
       setError('Please select a category.');
       return;
@@ -102,7 +102,7 @@ function AddProductForm() {
         <AdminBackNav title="Add Product" />
       </AdminHeader>
 
-      <form onSubmit={handleSubmit} className="p-4 sm:p-6 max-w-2xl mx-auto space-y-6 w-full">
+      <div className="p-4 sm:p-6 max-w-2xl mx-auto space-y-6 w-full">
         <div className="space-y-2">
           <Label>Category *</Label>
           <Select value={categoryId} onValueChange={setCategoryId}>
@@ -166,10 +166,10 @@ function AddProductForm() {
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
-        <Button type="submit" className="w-full" disabled={saving || !canPublish}>
+        <Button type="button" className="w-full" disabled={saving || !canPublish} onClick={() => void handleSave()}>
           {saving ? 'Saving...' : 'Save Product'}
         </Button>
-      </form>
+      </div>
     </div>
   );
 }

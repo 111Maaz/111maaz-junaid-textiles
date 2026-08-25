@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Upload, Camera, X, Star, GripVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CameraCapture } from './CameraCapture';
@@ -10,11 +11,12 @@ import {
 } from '@/lib/image-processing';
 import { getUploadStatusMessage } from '@/lib/upload';
 import { MAX_IMAGES_PER_PRODUCT } from '@/lib/config';
+import type { Dispatch, SetStateAction } from 'react';
 import type { Category, PendingImage } from '@/types/database';
 
 interface ImageManagerProps {
   images: PendingImage[];
-  onChange: (images: PendingImage[]) => void;
+  onChange: Dispatch<SetStateAction<PendingImage[]>>;
   category: Category | null;
   disabled?: boolean;
 }
@@ -39,13 +41,15 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
     }
 
     const previewUrl = URL.createObjectURL(blob);
-    const newImage: PendingImage = {
-      id: crypto.randomUUID(),
-      blob,
-      previewUrl,
-      displayOrder: images.length,
-    };
-    onChange([...images, newImage]);
+    onChange((prev) => {
+      const newImage: PendingImage = {
+        id: crypto.randomUUID(),
+        blob,
+        previewUrl,
+        displayOrder: prev.length,
+      };
+      return [...prev, newImage];
+    });
 
     const after = blob.size;
     const savings = originalSize ? Math.max(0, Math.round((1 - after / originalSize) * 100)) : null;
@@ -83,6 +87,7 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.stopPropagation();
     const files = e.target.files;
     if (!files?.length) return;
 
@@ -99,6 +104,7 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
   };
 
   const handleCameraFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.stopPropagation();
     const file = e.target.files?.[0];
     if (!file) return;
     const validationError = validateImageFile(file);
@@ -128,22 +134,24 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
   };
 
   const removeImage = (id: string) => {
-    const img = images.find((i) => i.id === id);
-    if (img && !img.isExisting) URL.revokeObjectURL(img.previewUrl);
-    onChange(
-      images
+    onChange((prev) => {
+      const img = prev.find((i) => i.id === id);
+      if (img && !img.isExisting) URL.revokeObjectURL(img.previewUrl);
+      return prev
         .filter((i) => i.id !== id)
-        .map((img, idx) => ({ ...img, displayOrder: idx }))
-    );
+        .map((item, idx) => ({ ...item, displayOrder: idx }));
+    });
   };
 
   const setPrimary = (id: string) => {
-    const reordered = [...images];
-    const idx = reordered.findIndex((i) => i.id === id);
-    if (idx <= 0) return;
-    const [item] = reordered.splice(idx, 1);
-    reordered.unshift(item);
-    onChange(reordered.map((img, i) => ({ ...img, displayOrder: i })));
+    onChange((prev) => {
+      const reordered = [...prev];
+      const idx = reordered.findIndex((i) => i.id === id);
+      if (idx <= 0) return prev;
+      const [item] = reordered.splice(idx, 1);
+      reordered.unshift(item);
+      return reordered.map((img, i) => ({ ...img, displayOrder: i }));
+    });
   };
 
   const handleDragStart = (index: number) => setDragIndex(index);
@@ -151,12 +159,34 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
   const handleDragOver = (e: React.DragEvent, index: number) => {
     e.preventDefault();
     if (dragIndex === null || dragIndex === index) return;
-    const reordered = [...images];
-    const [item] = reordered.splice(dragIndex, 1);
-    reordered.splice(index, 0, item);
+    onChange((prev) => {
+      const reordered = [...prev];
+      const [item] = reordered.splice(dragIndex, 1);
+      reordered.splice(index, 0, item);
+      return reordered.map((img, i) => ({ ...img, displayOrder: i }));
+    });
     setDragIndex(index);
-    onChange(reordered.map((img, i) => ({ ...img, displayOrder: i })));
   };
+
+  const fileInputs = (
+    <>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"
+        className="hidden"
+        onChange={handleFileSelect}
+      />
+      <input
+        ref={cameraFileRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={handleCameraFile}
+      />
+    </>
+  );
 
   return (
     <div className="space-y-4">
@@ -195,27 +225,10 @@ export function ImageManager({ images, onChange, category, disabled }: ImageMana
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Upload works on phone and PC. After selecting, drag the image inside the frame to crop.
+        Add up to 4 images, then tap <strong className="text-foreground">Save Product</strong> once.
       </p>
 
-      {/* Gallery / file upload — all devices */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"
-        className="hidden"
-        onChange={handleFileSelect}
-      />
-
-      {/* Native camera app fallback — all devices */}
-      <input
-        ref={cameraFileRef}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        className="hidden"
-        onChange={handleCameraFile}
-      />
+      {typeof document !== 'undefined' && createPortal(fileInputs, document.body)}
 
       <button
         type="button"

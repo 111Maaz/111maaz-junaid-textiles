@@ -11,10 +11,11 @@ export function ProductCard({ product }: ProductCardProps) {
   const primaryImage = getPrimaryImage(product.images);
   const displayName = getProductDisplayName(product, product.category);
   const whatsappUrl = getProductWhatsAppUrl(product, product.category);
+  const productUrl = `/products/${product.product_code}`;
 
   return (
     <div className="group flex flex-col">
-      <Link href={`/products/${product.product_code}`} className="block">
+      <Link href={productUrl} className="block min-w-0">
         <div className="relative aspect-[3/4] overflow-hidden bg-muted/30 mb-3">
           {primaryImage ? (
             <img
@@ -29,15 +30,11 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
         </div>
-      </Link>
 
-      <div className="flex flex-col gap-1 px-0.5 min-w-0">
-        <Link href={`/products/${product.product_code}`} className="min-w-0">
-          <h3 className="font-serif text-sm sm:text-base md:text-lg leading-tight group-hover:text-gold transition-colors line-clamp-2">
-            {displayName}
-          </h3>
-        </Link>
-        <p className="text-xs tracking-widest uppercase text-muted-foreground">
+        <h3 className="font-serif text-sm sm:text-base md:text-lg leading-tight group-hover:text-gold transition-colors line-clamp-2">
+          {displayName}
+        </h3>
+        <p className="text-xs tracking-widest uppercase text-muted-foreground mt-1">
           {product.product_code}
         </p>
         {product.description && (
@@ -45,16 +42,16 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.description}
           </p>
         )}
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center justify-center gap-2 border border-foreground/20 text-xs tracking-widest uppercase py-2.5 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors duration-300"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Enquire on WhatsApp
-        </a>
-      </div>
+      </Link>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center justify-center gap-2 border border-foreground/20 text-xs tracking-widest uppercase py-2.5 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors duration-300"
+      >
+        Enquire
+      </a>
     </div>
   );
 }

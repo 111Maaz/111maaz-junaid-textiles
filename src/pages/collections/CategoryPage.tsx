@@ -1,9 +1,9 @@
 import { useRoute } from 'wouter';
 import { useCategory, useCategories } from '@/hooks/useCategories';
-import { useProducts } from '@/hooks/useProducts';
+import { useInfiniteProducts } from '@/hooks/useProducts';
 import { CatalogueHeader } from '@/components/catalogue/CatalogueHeader';
 import { CategorySwitcher } from '@/components/catalogue/CategorySwitcher';
-import { ProductCard } from '@/components/catalogue/ProductCard';
+import { InfiniteProductGrid } from '@/components/catalogue/InfiniteProductGrid';
 import { SearchLink } from '@/components/catalogue/SearchBar';
 import { isSupabaseConfigured } from '@/lib/config';
 
@@ -13,7 +13,16 @@ export default function CategoryPage() {
 
   const { data: category, isLoading: catLoading } = useCategory(slug);
   const { data: allCategories = [] } = useCategories(true);
-  const { data: products = [], isLoading: prodLoading } = useProducts(category?.id, true);
+  const {
+    data,
+    isLoading: prodLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useInfiniteProducts(category?.id);
+
+  const products = data?.pages.flatMap((page) => page.products) ?? [];
+  const totalCount = data?.pages[0]?.totalCount ?? 0;
 
   if (!isSupabaseConfigured()) {
     return (
@@ -59,7 +68,7 @@ export default function CategoryPage() {
         <CatalogueHeader
           title={category.name}
           description={category.description}
-          count={products.length}
+          count={totalCount}
         />
 
         <CategorySwitcher
@@ -68,24 +77,21 @@ export default function CategoryPage() {
           className="mb-10"
         />
 
-        {prodLoading ? (
-          <p className="text-center text-muted-foreground py-16 tracking-widest uppercase text-sm">
-            Loading products...
-          </p>
-        ) : products.length === 0 ? (
-          <div className="text-center py-16 border border-border/50">
-            <p className="font-serif text-xl mb-2">No products yet</p>
-            <p className="text-muted-foreground text-sm">
-              New items will appear here soon. Contact us on WhatsApp for enquiries.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
+        <InfiniteProductGrid
+          products={products}
+          isLoading={prodLoading}
+          isFetchingNextPage={isFetchingNextPage}
+          hasNextPage={hasNextPage ?? false}
+          onLoadMore={() => fetchNextPage()}
+          emptyState={
+            <div className="text-center py-16 border border-border/50">
+              <p className="font-serif text-xl mb-2">No products yet</p>
+              <p className="text-muted-foreground text-sm">
+                New items will appear here soon. Contact us on WhatsApp for enquiries.
+              </p>
+            </div>
+          }
+        />
       </div>
     </main>
   );

@@ -77,8 +77,8 @@ function EditProductForm() {
   const selectedCategory = categories.find((c) => c.id === categoryId) || null;
   const canPublish = categoryId && images.length >= 1;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSave = async () => {
+    if (saving) return;
     if (!product) return;
     if (images.length < 1) {
       setError('At least one image is required.');
@@ -177,7 +177,7 @@ function EditProductForm() {
         <AdminBackNav title="Edit Product" subtitle={product.product_code} />
       </AdminHeader>
 
-      <form onSubmit={handleSubmit} className="p-4 sm:p-6 max-w-2xl mx-auto space-y-6 w-full">
+      <div className="p-4 sm:p-6 max-w-2xl mx-auto space-y-6 w-full">
         <div className="space-y-2">
           <Label>Category</Label>
           <Select value={categoryId} onValueChange={setCategoryId}>
@@ -217,10 +217,10 @@ function EditProductForm() {
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
-        <Button type="submit" className="w-full" disabled={saving || !canPublish}>
+        <Button type="button" className="w-full" disabled={saving || !canPublish} onClick={() => void handleSave()}>
           {saving ? 'Saving...' : 'Update Product'}
         </Button>
-      </form>
+      </div>
     </div>
   );
 }

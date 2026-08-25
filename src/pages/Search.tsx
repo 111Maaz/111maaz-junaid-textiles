@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useSearch } from 'wouter';
 import { Search } from 'lucide-react';
-import { useSearchProducts } from '@/hooks/useProducts';
+import { useInfiniteSearchProducts } from '@/hooks/useProducts';
 import { CatalogueHeader } from '@/components/catalogue/CatalogueHeader';
-import { ProductCard } from '@/components/catalogue/ProductCard';
+import { InfiniteProductGrid } from '@/components/catalogue/InfiniteProductGrid';
 import { Input } from '@/components/ui/input';
 import { isSupabaseConfigured } from '@/lib/config';
 
@@ -18,7 +18,16 @@ export default function SearchPage() {
     setQuery(initialQuery);
   }, [initialQuery]);
 
-  const { data: results = [], isLoading } = useSearchProducts(query);
+  const {
+    data,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useInfiniteSearchProducts(query);
+
+  const results = data?.pages.flatMap((page) => page.products) ?? [];
+  const totalCount = data?.pages[0]?.totalCount ?? 0;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,27 +58,30 @@ export default function SearchPage() {
           <p className="text-center text-muted-foreground py-16 text-sm">
             Enter at least 2 characters to search.
           </p>
-        ) : isLoading ? (
-          <p className="text-center text-muted-foreground py-16 tracking-widest uppercase text-sm">
-            Searching...
-          </p>
-        ) : results.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="font-serif text-xl mb-2">No results</p>
-            <p className="text-muted-foreground text-sm">
-              No products found for &ldquo;{query}&rdquo;.
-            </p>
-          </div>
         ) : (
           <>
-            <p className="text-xs tracking-widest uppercase text-muted-foreground mb-6">
-              {results.length} {results.length === 1 ? 'result' : 'results'} for &ldquo;{query}&rdquo;
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-              {results.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {!isLoading && results.length > 0 && (
+              <p className="text-xs tracking-widest uppercase text-muted-foreground mb-6">
+                {totalCount} {totalCount === 1 ? 'result' : 'results'} for &ldquo;{query}&rdquo;
+              </p>
+            )}
+
+            <InfiniteProductGrid
+              products={results}
+              isLoading={isLoading}
+              isFetchingNextPage={isFetchingNextPage}
+              hasNextPage={hasNextPage ?? false}
+              onLoadMore={() => fetchNextPage()}
+              loadingLabel="Searching..."
+              emptyState={
+                <div className="text-center py-16">
+                  <p className="font-serif text-xl mb-2">No results</p>
+                  <p className="text-muted-foreground text-sm">
+                    No products found for &ldquo;{query}&rdquo;.
+                  </p>
+                </div>
+              }
+            />
           </>
         )}
       </div>

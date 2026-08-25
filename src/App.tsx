@@ -19,6 +19,7 @@ import { getGeneralEnquiryMessage, getWhatsAppUrl } from '@/lib/whatsapp';
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { shouldShowFooter, shouldShowPublicChrome } from '@/lib/routes';
 import { AuthProvider } from '@/hooks/useAuth';
+import { ScrollToTop } from '@/components/ScrollToTop';
 
 const queryClient = new QueryClient();
 
@@ -75,6 +76,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <WouterRouter>
+          <ScrollToTop />
           <AppContent />
         </WouterRouter>
       </AuthProvider>
