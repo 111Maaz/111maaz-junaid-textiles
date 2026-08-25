@@ -20,7 +20,7 @@ export function CatalogueHeader({
     <div className="mb-6 sm:mb-8 md:mb-12">
       <Link
         href={backHref}
-        className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors mb-4 sm:mb-6"
+        className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors mb-4 sm:mb-6 min-h-[44px]"
       >
         <ArrowLeft className="w-4 h-4 shrink-0" />
         <span className="truncate">{backLabel}</span>

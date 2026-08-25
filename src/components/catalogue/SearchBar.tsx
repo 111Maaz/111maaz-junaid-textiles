@@ -32,7 +32,7 @@ export function SearchLink() {
   return (
     <Link
       href="/search"
-      className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+      className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors min-h-[44px]"
     >
       <Search className="w-4 h-4" />
       Search

@@ -26,7 +26,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-[0.2em] uppercase mb-8">
+            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-[0.08em] sm:tracking-[0.15em] lg:tracking-[0.2em] uppercase mb-8 break-words text-center lg:text-left">
               Junaid Textiles
             </h2>
             <div className="w-[1px] h-12 lg:w-16 lg:h-[1px] bg-gold/50 mb-8"></div>
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 md:mt-24 text-center space-y-3">
+        <div className="mt-12 md:mt-24 text-center space-y-3 pr-16 sm:pr-0">
           <p className="text-xs tracking-widest text-muted-foreground uppercase">
             &copy; 2026 Junaid Textiles. ALL RIGHTS RESERVED.
           </p>

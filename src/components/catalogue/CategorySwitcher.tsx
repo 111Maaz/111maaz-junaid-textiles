@@ -10,7 +10,7 @@ interface CategorySwitcherProps {
 
 export function CategorySwitcher({ categories, activeSlug, className }: CategorySwitcherProps) {
   return (
-    <div className={cn('overflow-x-auto -mx-6 px-6 scrollbar-hide', className)}>
+    <div className={cn('overflow-x-auto -mx-4 px-4 sm:-mx-6 sm:px-6 scrollbar-hide', className)}>
       <div className="flex gap-2 min-w-max pb-1">
         {categories.map((cat) => {
           const isActive = cat.slug === activeSlug;

@@ -56,7 +56,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
           />
         </button>
 
-        <span className="absolute bottom-3 left-3 z-[2] bg-black/40 text-white text-[10px] tracking-widest uppercase px-2 py-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity pointer-events-none">
+        <span className="absolute top-3 left-3 z-[2] bg-black/40 text-white text-[10px] tracking-widest uppercase px-2 py-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity pointer-events-none">
           Tap to enlarge
         </span>
 

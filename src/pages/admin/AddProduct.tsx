@@ -149,7 +149,7 @@ function AddProductForm() {
           />
         </div>
 
-        <div className="flex items-center justify-between py-2 border border-border/50 px-4 rounded-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-3 border border-border/50 px-4 rounded-sm">
           <div className="pr-4">
             <Label htmlFor="publish">Show on public website</Label>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">

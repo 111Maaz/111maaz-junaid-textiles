@@ -58,7 +58,7 @@ function AppContent() {
           href={getWhatsAppUrl(getGeneralEnquiryMessage())}
           target="_blank" 
           rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-[100] bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-[pulse_2s_ease-in-out_infinite]"
+          className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-[100] bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-[pulse_2s_ease-in-out_infinite]"
           aria-label="Contact us on WhatsApp"
         >
           <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

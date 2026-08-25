@@ -156,7 +156,7 @@ export function ImageLightbox({
           <button
             type="button"
             onClick={() => zoomBy(-0.25)}
-            className="p-2 hover:bg-white/10 rounded-sm"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-white/10 rounded-sm"
             aria-label="Zoom out"
           >
             <ZoomOut className="w-5 h-5" />
@@ -164,7 +164,7 @@ export function ImageLightbox({
           <button
             type="button"
             onClick={() => zoomBy(0.25)}
-            className="p-2 hover:bg-white/10 rounded-sm"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-white/10 rounded-sm"
             aria-label="Zoom in"
           >
             <ZoomIn className="w-5 h-5" />
@@ -172,7 +172,7 @@ export function ImageLightbox({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 hover:bg-white/10 rounded-sm"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-white/10 rounded-sm"
             aria-label="Close"
           >
             <X className="w-6 h-6" />
@@ -207,7 +207,7 @@ export function ImageLightbox({
                 resetZoom();
               }}
               disabled={activeIndex === 0}
-              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white disabled:opacity-30"
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/50 text-white disabled:opacity-30"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -219,7 +219,7 @@ export function ImageLightbox({
                 resetZoom();
               }}
               disabled={activeIndex === images.length - 1}
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white disabled:opacity-30"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/50 text-white disabled:opacity-30"
               aria-label="Next image"
             >
               <ChevronRight className="w-6 h-6" />
@@ -236,7 +236,7 @@ export function ImageLightbox({
               type="button"
               onClick={() => handleIndexChange(idx)}
               className={cn(
-                'w-2 h-2 rounded-full transition-colors',
+                'w-3 h-3 rounded-full transition-colors p-1 -m-1',
                 idx === activeIndex ? 'bg-white' : 'bg-white/40'
               )}
               aria-label={`Image ${idx + 1}`}

@@ -71,7 +71,7 @@ function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 tracking-wide"
+          className="font-serif text-3xl sm:text-5xl md:text-7xl lg:text-8xl text-white mb-6 tracking-wide leading-tight px-2"
         >
           Hyderabad's Destination for Premium Menswear
         </motion.h1>
@@ -259,20 +259,20 @@ function Craftsmanship() {
               Every piece at Junaid Textiles is chosen with care — good fabric, clean finishing, and a fit that actually feels right. Pick up a readymade sherwani or suit, or choose your dress material and get it stitched to your measurements. Either way, we take the time to get the details right.
             </p>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-10 border-t border-white/20 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pt-10 border-t border-white/20 text-center">
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">4.6★</div>
+                <div className="text-3xl sm:text-4xl font-serif text-gold mb-3">4.6★</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">830+ Reviews</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">237K</div>
+                <div className="text-3xl sm:text-4xl font-serif text-gold mb-3">237K</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">IG Followers</div>
               </div>
               <div>
-                <div className="text-4xl font-serif text-gold mb-3">700+</div>
+                <div className="text-3xl sm:text-4xl font-serif text-gold mb-3">700+</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">YT Subscribers</div>
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1">
                 <div className="text-sm md:text-base font-serif italic text-white/80 mb-3 leading-tight">"well-mannered staff,"<br/>"best quality"</div>
                 <div className="text-xs uppercase tracking-widest text-white/50">Customer Highlights</div>
               </div>

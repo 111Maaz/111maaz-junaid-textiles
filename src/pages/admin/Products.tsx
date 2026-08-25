@@ -98,14 +98,14 @@ function ProductsList() {
                   <p className="text-xs text-muted-foreground tracking-widest">
                     {product.product_code}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground truncate">
                     {product.category?.name}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={() => togglePublish(product.id, product.is_active)}
-                    className="p-2 text-muted-foreground hover:text-foreground"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground"
                     title={product.is_active ? 'Hide from website' : 'Publish'}
                     disabled={deletingId === product.id}
                   >
@@ -113,7 +113,7 @@ function ProductsList() {
                   </button>
                   <button
                     onClick={() => handleDelete(product)}
-                    className="p-2 text-muted-foreground hover:text-destructive"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-destructive"
                     title="Delete product"
                     disabled={deletingId === product.id}
                   >

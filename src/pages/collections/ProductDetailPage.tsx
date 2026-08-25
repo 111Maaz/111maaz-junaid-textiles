@@ -5,10 +5,11 @@ import { ProductImageGallery } from '@/components/catalogue/ProductImageGallery'
 import { getProductDisplayName } from '@/lib/products';
 import { getProductWhatsAppUrl } from '@/lib/whatsapp';
 import { isSupabaseConfigured } from '@/lib/config';
+import { CATALOGUE_PAGE_CLASS } from '@/lib/layout';
 
 function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 overflow-x-hidden">
+    <main className={CATALOGUE_PAGE_CLASS}>
       <div className="max-w-5xl mx-auto w-full">{children}</div>
     </main>
   );
