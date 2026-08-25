@@ -50,7 +50,7 @@ export function Footer() {
             <span className="text-xs tracking-widest uppercase font-semibold text-foreground/80 mb-1 md:mb-2">Explore</span>
             <a href="#about-us" className="text-sm text-muted-foreground hover:text-gold transition-colors">About Us</a>
             <a href="#collections" className="text-sm text-muted-foreground hover:text-gold transition-colors">Collections</a>
-            <a href="#why-Junaid-textiles" className="text-sm text-muted-foreground hover:text-gold transition-colors">Why Junaid Textiles</a>
+            <a href="#why-junaid-textiles" className="text-sm text-muted-foreground hover:text-gold transition-colors">Why Junaid Textiles</a>
           </div>
 
           <div className="flex flex-col items-center md:items-start gap-3 md:gap-4 text-center md:text-left">

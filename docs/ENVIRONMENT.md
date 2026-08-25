@@ -1,6 +1,7 @@
 # Environment Variables
 
-> **Full rebuild:** See [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md) for step-by-step Supabase + Cloudflare + env recreation.
+> **Full rebuild:** See [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md) for step-by-step Supabase + Cloudflare + env recreation.  
+> **New client template:** See [`CATALOGUE_BLUEPRINT.md`](./CATALOGUE_BLUEPRINT.md).
 
 ## Overview
 

@@ -1,119 +1,143 @@
 # Implementation Status
 
-Last updated: 2026-08-24
+Last updated: 2026-08-25
 
 Status legend: ✅ Implemented · ⚙️ Configured · ⏳ Pending Configuration · 🔮 Future
 
-> **Full rebuild guide:** See [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md) for complete Supabase + Cloudflare + env recreation steps.
+> **Full rebuild guide:** [`DISASTER_RECOVERY.md`](./DISASTER_RECOVERY.md)  
+> **Reusable template for new clients:** [`CATALOGUE_BLUEPRINT.md`](./CATALOGUE_BLUEPRINT.md)
 
-## Phase 1 — Codebase Analysis
+## Phase 1 — Codebase
 
 | Item | Status |
 |------|--------|
-| React 19 + Vite 7 + TypeScript | ✅ Existing |
-| Wouter routing | ✅ Existing |
-| Tailwind v4 + shadcn/ui | ✅ Existing |
-| Supabase | ⚙️ Project `trwywpsvkieaogodcxvz` configured |
-| R2 bucket | ⚙️ `junaid-textiles-media` + public URL configured |
-| Documentation | ✅ Complete incl. disaster recovery |
+| React 19 + Vite 7 + TypeScript | ✅ |
+| Wouter routing | ✅ |
+| Tailwind v4 + shadcn/ui | ✅ |
+| Framer Motion (homepage) | ✅ |
+| Supabase project | ⚙️ `trwywpsvkieaogodcxvz` |
+| R2 bucket | ⚙️ `junaid-textiles-media` |
+| Documentation | ✅ All `docs/` files audited |
 
 ## Phase 2 — Database Schema
 
 | Item | Status |
 |------|--------|
-| categories table | ✅ `001_initial_schema.sql` |
-| products table | ✅ |
-| product_images table | ✅ |
-| category_code_sequences | ✅ |
-| admin_users table | ✅ |
+| `categories`, `products`, `product_images` | ✅ `001_initial_schema.sql` |
+| `category_code_sequences`, `admin_users` | ✅ |
 | RLS policies | ✅ |
 | Seed categories | ✅ `002_seed_categories.sql` |
 | Category sequence RLS fix | ✅ `003_fix_category_code_sequences.sql` |
-| admin_create_category RPC | ✅ `004_admin_category_rpc.sql` |
+| `admin_create_category()` RPC | ✅ `004_admin_category_rpc.sql` |
 | Max 4 images trigger | ✅ |
-| Product code generation function | ✅ |
+| `generate_product_code()` | ✅ |
+| `search_products()` RPC | ✅ |
 
 ## Phase 3 — Supabase Auth
 
 | Item | Status |
 |------|--------|
-| Supabase client | ✅ |
-| AuthProvider (shared session) | ✅ |
-| Admin login page | ✅ |
+| `AuthProvider` (shared session) | ✅ `src/hooks/useAuth.ts` |
+| Admin login | ✅ `/admin/login` |
 | Auto-redirect if already logged in | ✅ |
 | Forgot password + email reset | ✅ |
-| Reset password page | ✅ `/admin/reset-password` |
-| Auth guard | ✅ |
-| First admin setup | ⚙️ Manual `admin_users` insert required |
+| Reset password page | ✅ `/admin/reset-password` (PKCE + hash recovery) |
+| `AdminGuard` | ✅ |
+| First admin setup | ⚙️ Manual `admin_users` insert |
 
-## Phase 4 — R2 Upload Architecture
+## Phase 4 — R2 Upload
 
 | Item | Status |
 |------|--------|
-| Cloudflare Worker `junaid-image-upload` | ✅ Implemented |
-| JWT + admin_users verification | ✅ |
+| Worker `junaid-image-upload` | ✅ |
+| JWT + `admin_users` verification | ✅ |
 | R2 binding upload/delete | ✅ |
-| wrangler.toml configured | ⚙️ See `DISASTER_RECOVERY.md` for values |
+| `wrangler.toml` | ⚙️ See `DISASTER_RECOVERY.md` |
 
-## Phase 5 — Image Processing
+## Phase 5 — Image Processing & Display
 
 | Item | Status |
 |------|--------|
-| Validate file | ✅ |
+| Validate file (type, ≤ 15MB) | ✅ |
 | Interactive crop (drag + zoom) | ✅ |
-| Camera capture + permission flow | ✅ |
+| Camera capture + frame overlay | ✅ |
 | WEBP conversion | ✅ |
-| Touch swipe product gallery | ✅ |
+| File inputs portaled to `document.body` (mobile Safari) | ✅ |
+| Featured image (`display_order: 0`) | ✅ |
+| Swipe gallery on product detail | ✅ |
+| Fullscreen lightbox + pinch/scroll zoom | ✅ **detail page only** |
+| Primary image only on grid/search queries | ✅ |
 
 ## Phase 6 — Admin Categories
 
 | Item | Status |
 |------|--------|
 | List / add / edit / delete | ✅ |
-| Safe deletion dialog | ✅ |
-| Category creation via RPC | ✅ (requires migration 004) |
+| Safe deletion dialog (move / archive / delete) | ✅ |
+| Category creation via RPC | ✅ (migration 004) |
 
-## Phase 7 — Admin Product CRUD
+## Phase 7 — Admin Products
 
 | Item | Status |
 |------|--------|
-| Product list with delete | ✅ |
-| Add / edit / publish | ✅ |
+| Product list with filter | ✅ |
+| Publish / unpublish toggle | ✅ |
+| Delete product (+ R2 cleanup) | ✅ |
+| Add / edit (no `<form>` wrapper — mobile-safe) | ✅ |
 | Dashboard navigation | ✅ |
 | Mobile-responsive admin headers | ✅ |
+| Touch targets ≥ 44px on admin actions | ✅ |
 
 ## Phase 8 — Public Catalogue
 
 | Item | Status |
 |------|--------|
 | Category pages | ✅ |
-| Product detail + gallery | ✅ |
-| Search | ✅ |
-| Responsive layout (mobile/tablet/desktop) | ✅ |
-| Navbar fixed on catalogue pages | ✅ |
+| Infinite scroll (24 per batch) | ✅ `useInfiniteProducts` |
+| Search with infinite scroll | ✅ `useInfiniteSearchProducts` |
+| Product detail + gallery + lightbox | ✅ |
+| Grid cards link to product page only | ✅ |
+| Category switcher (horizontal scroll) | ✅ |
+| Scroll to top on navigation | ✅ `ScrollToTop` |
+| Mobile hamburger nav (`Sheet`) | ✅ |
+| Responsive layout (320px → desktop) | ✅ |
+| Navbar visible on catalogue pages | ✅ |
+| Footer hidden on catalogue routes | ✅ |
+| WhatsApp FAB with safe-area insets | ✅ |
 
-## Phase 9 — Homepage Integration
+## Phase 9 — Homepage & Footer
 
 | Item | Status |
 |------|--------|
-| Collection cards → routes | ✅ |
-| Custom orders | ✅ |
-| WhatsApp CTA | ✅ |
+| Collection cards → `/collections/:slug` | ✅ |
+| Custom orders page | ✅ |
+| WhatsApp CTA (FAB + per-product) | ✅ |
+| Footer mobile layout (Explore centered, Experience + Connect side-by-side) | ✅ |
+| Footer-only darker background (`--footer-background`) | ✅ |
+
+## Phase 10 — Documentation & Reuse
+
+| Item | Status |
+|------|--------|
+| `DISASTER_RECOVERY.md` | ✅ |
+| `CATALOGUE_BLUEPRINT.md` (reusable client template) | ✅ |
+| `docs/` synced with current implementation | ✅ 2026-08-25 |
 
 ## Final Checklist
 
 | Check | Status |
 |-------|--------|
-| Existing website preserved | ✅ |
-| R2 credentials not in frontend | ✅ |
+| Homepage preserved | ✅ |
+| R2 secrets not in frontend | ✅ |
 | RLS enabled | ✅ |
-| Migrations versioned in repo | ✅ |
-| Disaster recovery doc | ✅ `DISASTER_RECOVERY.md` |
-| Environment variables portable | ✅ |
+| Migrations versioned | ✅ |
+| Infinite scroll for large catalogues | ✅ |
+| Portable env configuration | ✅ |
 
-## What Requires Manual Configuration
+## Manual Configuration Still Required
 
-1. Supabase redirect URLs for password reset (see `DISASTER_RECOVERY.md` §9)
+1. Supabase redirect URLs for password reset (`DISASTER_RECOVERY.md` §9)
 2. `admin_users` row for each admin
-3. Production `VITE_SITE_URL` and domain DNS
-4. Vercel (or host) env vars matching `.env.example`
+3. Production `VITE_SITE_URL` + domain DNS
+4. Vercel env vars matching `.env.example`
+5. Cloudflare Worker deploy + `SUPABASE_SERVICE_ROLE_KEY` secret

@@ -55,10 +55,13 @@ Components read config from the selected category — **not hardcoded** in React
 
 | Rule | Enforcement |
 |------|-------------|
-| Minimum 1 image to publish | Frontend UI + DB trigger on publish |
-| Maximum 4 images per product | Frontend UI + DB trigger |
+| Minimum 1 image to publish | Frontend UI only (`canPublish` — save blocked without images) |
+| Maximum 4 images per product | Frontend UI + DB trigger `enforce_max_product_images` |
 | No duplicate originals in R2 | Only processed WEBP uploaded |
 | Lazy loading on public site | `loading="lazy"` on product cards |
+| Primary image on grids | Queries fetch `display_order = 0` only for list/search performance |
+| Full gallery on detail | `useProductByCode` loads all images for product page |
+| Zoom lightbox | Product detail page only — grid cards link to detail, no grid lightbox |
 
 ## R2 Storage Key Structure
 

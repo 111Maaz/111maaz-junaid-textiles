@@ -82,7 +82,16 @@ Duplicate codes are prevented by UNIQUE constraint on `products.product_code`.
 - `categories(slug)`, `categories(is_active, display_order)`
 - `products(category_id)`, `products(product_code)`, `products(is_active)`
 - `product_images(product_id, display_order)`
-- `products` full-text: GIN on `name`, `product_code` for search
+- `products` GIN index on `to_tsvector('english', coalesce(name,'') || ' ' || product_code)` — present in schema; the app’s `search_products()` RPC currently uses `ILIKE` (with frontend ilike fallback if RPC fails)
+
+## RPC Functions
+
+| Function | Purpose |
+|----------|---------|
+| `generate_product_code(category_id)` | Returns `{prefix}-{NNN}` e.g. `JT-SHW-014` |
+| `search_products(p_query)` | Search active products by name, code, or category name |
+| `admin_create_category(...)` | Secure category creation + sequence row (migration 004) |
+| `is_admin()` | Used in RLS policies — checks `admin_users` |
 
 ## Seed Data
 

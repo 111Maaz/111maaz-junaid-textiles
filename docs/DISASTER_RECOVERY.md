@@ -2,7 +2,7 @@
 
 **Purpose:** If you lose access to Supabase, Cloudflare, domain accounts, or local `.env` files, this document is the single runbook to recreate the **entire Junaid Textiles catalogue stack** from this repository alone.
 
-**Last audited:** 2026-08-24  
+**Last audited:** 2026-08-25  
 **Repository:** `Junaid-textiles` (React + Vite frontend, Supabase backend, Cloudflare R2 + Worker for images)
 
 ---
@@ -421,10 +421,16 @@ After rebuild, confirm each item:
 
 ### Public site
 
-- [ ] `/collections/sherwanis` loads products
+- [ ] `/collections/sherwanis` loads products (first 24, more on scroll)
+- [ ] Scrolling loads additional products (infinite scroll)
 - [ ] Product detail swipe gallery works on mobile
+- [ ] Tap image or thumbnail opens fullscreen zoom lightbox
+- [ ] Grid card image/name links to product page (no lightbox on grid)
+- [ ] Mobile hamburger menu opens and links work
+- [ ] Page scrolls to top when navigating between routes
 - [ ] WhatsApp button opens with correct number
 - [ ] Navbar text visible on catalogue pages
+- [ ] Footer visible on home only (not on `/collections/*` or `/products/*`)
 
 ### Admin panel
 
@@ -467,7 +473,8 @@ Follow **Section 4** from step 1. R2 images and database data are **not** in git
 
 | Document | Contents |
 |----------|----------|
-| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | System design, routes, decisions |
+| [`CATALOGUE_BLUEPRINT.md`](./CATALOGUE_BLUEPRINT.md) | Reusable template for new clients (same logic, new brand) |
+| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | System design, routes, layout rules |
 | [`DATABASE.md`](./DATABASE.md) | Table schemas, RLS summary |
 | [`ENVIRONMENT.md`](./ENVIRONMENT.md) | Env var quick reference |
 | [`SECURITY.md`](./SECURITY.md) | Auth, RLS, upload security |
@@ -491,6 +498,9 @@ workers/image-upload/wrangler.toml    # Worker + R2 config
 workers/image-upload/.dev.vars.example # Local Worker secret template
 src/lib/config.ts                     # Reads VITE_* env vars
 src/hooks/useAuth.ts                  # AuthProvider + admin check
+src/hooks/useProducts.ts              # useInfiniteProducts, CATALOGUE_PAGE_SIZE=24
+src/lib/layout.ts                     # CATALOGUE_PAGE_CLASS
+src/lib/routes.ts                     # Footer/chrome visibility rules
 ```
 
 ---

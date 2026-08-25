@@ -59,6 +59,7 @@ Admin Browser
 | `VITE_R2_PUBLIC_URL` | Public | Public image CDN base URL |
 | `VITE_UPLOAD_API_URL` | Public | Worker endpoint URL |
 | `VITE_WHATSAPP_NUMBER` | Public | WhatsApp contact |
+| `VITE_SITE_URL` | Public (frontend) | Password-reset redirect URL (also add to Supabase redirect URLs) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Worker only** | Admin verification |
 | `R2_*` API token | **Not in Worker** | R2 binding on `junaid-textiles-media`; store token outside repo only |
 

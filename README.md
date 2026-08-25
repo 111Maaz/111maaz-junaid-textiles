@@ -139,12 +139,14 @@ VALUES ('your-auth-user-uuid', 'owner@email.com');
 
 | Doc | Contents |
 |-----|----------|
+| [Catalogue Blueprint](docs/CATALOGUE_BLUEPRINT.md) | **Reusable template** for new clients (same logic, new brand) |
 | [Architecture](docs/ARCHITECTURE.md) | System design |
 | [Database](docs/DATABASE.md) | Schema & migrations |
 | [Security](docs/SECURITY.md) | Auth, RLS, upload security |
 | [Image Pipeline](docs/IMAGE_PIPELINE.md) | Crop, WEBP, R2 |
 | [Admin Panel](docs/ADMIN.md) | Owner workflows |
 | [Environment](docs/ENVIRONMENT.md) | Env var reference |
+| [Implementation Status](docs/IMPLEMENTATION_STATUS.md) | Feature completion checklist |
 | [Disaster Recovery](docs/DISASTER_RECOVERY.md) | Full infrastructure rebuild |
 
 ## Project Structure
@@ -155,10 +157,13 @@ supabase/migrations/       # Database schema (run in Supabase)
 workers/image-upload/      # Cloudflare R2 upload Worker
 src/
   components/
+    Navbar.tsx             # Desktop nav + mobile Sheet menu
+    Footer.tsx             # Home only
+    ScrollToTop.tsx
     admin/                 # Admin panel UI
-    catalogue/             # Public catalogue UI
-  hooks/                   # React Query + auth
-  lib/                     # Supabase, config, upload, images
+    catalogue/             # ProductCard, galleries, lightbox, infinite grid
+  hooks/                   # React Query, auth, infinite scroll, swipe
+  lib/                     # Supabase, config, layout, routes, upload, images
   pages/
     admin/                 # Admin pages
     collections/           # Category + product pages
